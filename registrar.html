@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro - Passaporte Cultural</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Crie sua conta</h2>
+      <p>Participe da experiência cultural gamificada!</p>
+
+      <form id="registerForm">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="email" placeholder="E-mail" required>
+        <input type="password" placeholder="Senha" required>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <p class="alt">Já tem uma conta? <a href="login.html">Entrar</a></p>
+
+      <a href="index.html" class="back-btn">← Voltar para a página inicial</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Cadastro simulado! (Aqui você conecta com o banco de dados depois)");
+    });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

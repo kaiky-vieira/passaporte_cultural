@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carimbos - Passaporte Digital Cultural</title>
+  <style>
+    /* Adicionando o CSS diretamente aqui para demonstração */
+    .carimbos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .carimbo {
+      background-color: transparent;
+      perspective: 1000px; /* Efeito de profundidade para o 3D */
+      height: 250px;
+      border: none;
+    }
+
+    .carimbo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+
+    .carimbo:hover .carimbo-inner {
+      transform: rotateY(180deg); /* Vira o card no hover */
+    }
+
+    .carimbo-front, .carimbo-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden; /* Safari */
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+    }
+
+    .carimbo-front {
+      background-color: #fff;
+    }
+
+    .carimbo-back {
+      background-color: #004aad;
+      color: white;
+      transform: rotateY(180deg);
+    }
+  </style>
+  <link rel="stylesheet" href="carimbos.css">
+</head>
+<body>
+  <!-- ===== CABEÇALHO ===== -->
+  <header>
+    <div class="logo">
+      <img src="imagens/logo.png" alt="Logo Passaporte Cultural SP">
+      <div class="logo-texto">
+        <h1>Passaporte Digital Cultural</h1>
+        <p>Mapa Cultural Digital • São Paulo</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Como funciona</a></li>
+        <li><a href="patrimonios.html">Patrimônios</a></li>
+        <li><a href="ranking.html">Ranking</a></li>
+        <li><a href="carimbos.html" class="ativo">Carimbos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="btn-entrar">Entrar</a>
+  </header>
+
+  <!-- ===== SEÇÃO CARIMBOS ===== -->
+  <section class="carimbos">
+    <h2>Meus Carimbos</h2>
+    <p>Veja os carimbos que você conquistou visitando os patrimônios culturais!</p>
+
+    <div class="carimbos-grid">
+      <div class="carimbo">
+        <div class="carimbo-inner">
+          <div class="carimbo-front">
+            <img src="imagens/carimbo catedral.jpg" alt="Carimbo Catedral da Sé" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Catedral da Sé</h3>
+          </div>
+          <div class="carimbo-back">
+            <h3>Conquistado em:</h3>
+            <p>12/03/2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo">
+        <div class="carimbo-inner">
+          <div class="carimbo-front">
+            <img src="imagens/carimbo ipiranga.jpg" alt="Carimbo Museu do Ipiranga" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Museu do Ipiranga</h3>
+          </div>
+          <div class="carimbo-back">
+            <h3>Conquistado em:</h3>
+            <p>18/03/2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo">
+        <div class="carimbo-inner">
+          <div class="carimbo-front">
+            <img src="imagens/carimbro teatro muni.jpg" alt="Carimbo Teatro Municipal" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Teatro Municipal</h3>
+          </div>
+          <div class="carimbo-back">
+            <h3>Conquistado em:</h3>
+            <p>24/03/2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo bloqueado" style="filter: grayscale(1) blur(2px); cursor: not-allowed;">
+        <div class="carimbo-inner" style="pointer-events: none;">
+          <div class="carimbo-front">
+            <img src="imagens/carimbo luz.jpeg" alt="Carimbo Estação da Luz" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Estação da Luz</h3>
+            <p style="font-size: 0.8rem;">Bloqueado 🚧</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carimbo">
+        <div class="carimbo-inner">
+          <div class="carimbo-front">
+            <img src="imagens/carimbro pateo.jpg" alt="Pateo do Collegio" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Pateo do Collegio</h3>
+          </div>
+          <div class="carimbo-back">
+            <h3>Conquistado em:</h3>
+            <p>18/04/2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo">
+        <div class="carimbo-inner">
+          <div class="carimbo-front">
+            <img src="imagens/carimbo ibirapuera.jpeg" alt="Obelisco Ibirapuera" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Obelisco Ibirapuera</h3>
+          </div>
+          <div class="carimbo-back">
+            <h3>Conquistado em:</h3>
+            <p>24/05/2025</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo bloqueado" style="filter: grayscale(1) blur(2px); cursor: not-allowed;">
+        <div class="carimbo-inner" style="pointer-events: none;">
+          <div class="carimbo-front">
+            <img src="imagens/carimbro masp.jpg" alt="MASP" style="width:100px; height:100px; object-fit: cover;">
+            <h3>MASP</h3>
+            <p style="font-size: 0.8rem;">Bloqueado</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carimbo bloqueado" style="filter: grayscale(1) blur(2px); cursor: not-allowed;">
+        <div class="carimbo-inner" style="pointer-events: none;">
+          <div class="carimbo-front">
+            <img src="imagens/carimbo marcadao.jpg" alt="Mercado Municipal" style="width:100px; height:100px; object-fit: cover;">
+            <h3>Mercado Municipal</h3>
+            <p style="font-size: 0.8rem;">Bloqueado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot -->
+  <link rel="stylesheet" href="chatbot.css">
+  <div id="chat-container"></div>
+  <script>
+    fetch('chatbot.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('chat-container').innerHTML = html;
+        const script = document.createElement('script');
+        script.src = 'chatbot.js';
+        document.body.appendChild(script);
+      });
+  </script>
+
+  <!-- Script de Transição de Página -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('nav a, .btn-entrar, .back-btn');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => window.location.href = this.href, 500);
+        });
+      });
+    });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

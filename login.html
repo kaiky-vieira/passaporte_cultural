@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Passaporte Cultural</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+          <h2>Bem-vindo de volta!</h2>
+          <p>Faça login para continuar sua jornada cultural.</p>
+      
+          <form id="loginForm">
+            <input type="email" placeholder="E-mail" required>
+            <input type="password" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+          </form>
+      
+          <p class="alt">Ainda não tem conta? <a href="registrar.html">Cadastre-se</a></p>
+      
+          <!-- Botão de voltar -->
+          <a href="index.html" class="back-btn">← Voltar para a página inicial</a>
+        </div>
+      </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Login simulado! (Aqui você adiciona o backend depois)");
+    });
+
+    // Script de Transição de Página
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('nav a, .btn-entrar, .back-btn, .alt a');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => window.location.href = this.href, 500);
+        });
+      });
+    });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

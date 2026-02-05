@@ -1,0 +1,288 @@
+/* ====== ESTILO GERAL ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(90deg, #d7f6ff 0%, #84d8ff 100%);
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ====== CABEÇALHO ====== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 4rem;
+  background: #f8fff9;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.logo h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.logo p {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #000000;
+}
+
+nav a.ativo {
+  color: #0082fc;
+  font-weight: 600;
+}
+
+.btn-entrar {
+  background: #0082fc;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-entrar:hover {
+  background: #0082fc;
+}
+
+/* ====== SEÇÃO PRINCIPAL (index) ====== */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 6rem;
+  background: linear-gradient(90deg, #d7f6ff 0%, #84d8ff 100%);
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h2 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.highlight {
+  color: #0084ff;
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  color: #000000;
+  margin-bottom: 2rem;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-principal {
+  background: #0082fc;
+  color: #fff;
+  padding: 0.9rem 1.8rem;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-principal:hover {
+  background: #0082fc;
+}
+
+.tag {
+  background: #fff;
+  color: #333;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.tags {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  background: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* ====== IMAGEM E CARD ====== */
+.hero-image {
+  position: relative;
+  
+}
+
+
+/* ====== GALERIA DE PATRIMÔNIOS ====== */
+.introducao {
+  text-align: center;
+  padding: 3rem 2rem 1rem;
+}
+
+.introducao h2 {
+  background: linear-gradient(90deg, #d7f6ff 0%, #84d8ff 100%);
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.introducao p {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+  padding: 3rem;
+  background: linear-gradient(90deg, #d7f6ff 0%, #84d8ff 100%);
+}
+
+.patrimonio {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.patrimonio:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.patrimonio img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 1.2rem;
+}
+
+.info h2 {
+  font-size: 1.3rem;
+  color: #000000;
+  margin-bottom: 0.6rem;
+}
+
+.info p {
+  color: #000000;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.checkin-btn {
+    background-color: #0082fc;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    transition: background 0.3s;
+  }
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 3rem 2rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+  }
+
+  .card-objetivos {
+    position: static;
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  .galeria {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+
+  .patrimonio img {
+    height: 180px;
+  }
+}
+
+/* ====== RODAPÉ ====== */
+footer {
+  text-align: center;
+  background: linear-gradient(to right, #007bff, #28a745, #ffc107);
+  color: #fdfcfc;
+  font-size: 0.9rem;
+  padding: 1.2rem;
+  margin-top: auto; /* Empurra o rodapé para o final da página */
+  border-top: 1px solid #e0e0e0;
+}

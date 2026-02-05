@@ -1,0 +1,111 @@
+/* ==============================
+   SEÇÃO DE CONTATO
+============================== */
+  .contato {
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .container-contato {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1200px;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  
+  /* ==============================
+     BLOCO DE INFORMAÇÕES
+  ============================== */
+  .contato-info {
+    flex: 1;
+    min-width: 360px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 60, 150, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .contato-info h3 {
+    font-size: 1.4rem;
+    color: #0056d2;
+    margin-bottom: 20px;
+  }
+  
+  .contato-info ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .contato-info li {
+    color: #1c2c4e;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  
+  .contato-info li strong {
+    display: block;
+    color: #0056d2;
+    margin-bottom: 3px;
+  }
+  
+  .contato-info a {
+    color: #1c2c4e;
+    text-decoration: none;
+  }
+  
+  /* ==============================
+     MISSÃO
+  ============================== */
+  .contato-missao {
+    flex: 0.8;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0, 60, 150, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 300px;
+  }
+  
+  .contato-missao h3 {
+    font-size: 1.4rem;
+    color: #0056d2;
+    margin-bottom: 15px;
+  }
+  
+  .contato-missao p {
+    color: #1c2c4e;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  
+  /* ==============================
+     RESPONSIVO
+  ============================== */
+  @media (max-width: 950px) {
+    .container-contato {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .contato-info,
+    .contato-missao {
+      width: 100%;
+      max-width: 600px;
+    }
+  
+    .contato-info {
+      margin-bottom: 40px;
+    }
+  }
+  

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking Cultural - Passaporte Digital Cultural</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="ranking.css">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ranking-list {
+      width: 100%;
+      border-radius: 1rem;
+      background-color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+    }
+
+    .ranking-header, .ranking-row {
+      display: grid;
+      grid-template-columns: 1fr 3fr 1fr;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      text-align: left;
+    }
+
+    .ranking-header {
+      background-color: #f8f9fa;
+      color: #343a40;
+      font-weight: 600;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .ranking-row {
+      border-bottom: 1px solid #e9ecef;
+      transition: background-color 0.3s, transform 0.2s;
+      animation: fadeIn 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .ranking-row:last-child {
+      border-bottom: none;
+    }
+
+    .ranking-row:hover {
+      background-color: #f1f3f5;
+      transform: scale(1.02);
+    }
+
+    .ranking-row .position {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #495057;
+    }
+
+    .ranking-row .user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .ranking-row .user img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .ranking-row .points {
+      font-weight: 600;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== CABEÇALHO ===== -->
+  <header>
+    <div class="logo">
+      <img src="imagens/logo.png" alt="Logo Passaporte Cultural SP">
+      <div class="logo-texto">
+        <h1>Passaporte Digital Cultural</h1>
+        <p>Mapa Cultural Digital • São Paulo</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Como funciona</a></li>
+        <li><a href="patrimonios.html">Patrimônios</a></li>
+        <li><a href="ranking.html" class="ativo">Ranking</a></li>
+        <li><a href="carimbos.html">Carimbos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="login.html" class="btn-entrar">Entrar</a>
+  </header>
+
+  <!-- ===== SEÇÃO RANKING ===== -->
+  <section id="ranking" class="py-12 md:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"> 
+        <div class="flex flex-col items-center text-center gap-2 mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Ranking</h2> 
+            <p class="text-slate-600 max-w-2xl">Suba posições ao conquistar novos carimbos.</p>
+        </div>
+        <div class="ranking-list">
+            <div class="ranking-header">
+                <div>Posição</div>
+                <div>Usuário</div>
+                <div>Pontos</div>
+            </div>
+            <!-- 1º Lugar -->
+            <div class="ranking-row" style="animation-delay: 0.1s;">
+                <div class="position"> #1</div>
+                <div class="user">
+                    <img src="imagens/user foto.jpeg" alt="Avatar Lazáro">
+                    <span>Lazáro</span>
+                </div>
+                <div class="points">180</div>
+            </div>
+            <!-- 2º Lugar -->
+            <div class="ranking-row" style="animation-delay: 0.2s;">
+                <div class="position"> #2</div>
+                <div class="user">
+                    <img src="imagens/user foto.jpeg" alt="Avatar Bruno">
+                    <span>Bruno</span>
+                </div>
+                <div class="points">120</div>
+            </div>
+            <!-- 3º Lugar -->
+            <div class="ranking-row" style="animation-delay: 0.3s;">
+                <div class="position"> #3</div>
+                <div class="user">
+                    <img src="imagens/user foto.jpeg" alt="Avatar Robinho">
+                    <span>Robinho</span>
+                </div>
+                <div class="points">90</div>
+            </div>
+            <div class="ranking-row" style="animation-delay: 0.4s;">
+                <div class="position"> #4</div>
+                <div class="user">
+                    <img src="imagens/user foto.jpeg" alt="Avatar Daniel Alves">
+                    <span>Daniel Alves</span>
+                </div>
+                <div class="points">60</div>
+            </div>
+            <div class="ranking-row" style="animation-delay: 0.5s;">
+                <div class="position"> #4</div>
+                <div class="user">
+                    <img src="imagens/user foto.jpeg" alt="Avatar Neymar JR.">
+                    <span>Neymar Jr.</span>
+                </div>
+                <div class="points">30</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <link rel="stylesheet" href="chatbot.css">
+  <div id="chat-container"></div>
+  <script>
+    fetch('chatbot.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('chat-container').innerHTML = html;
+        const script = document.createElement('script');
+        script.src = 'chatbot.js';
+        document.body.appendChild(script);
+      });
+  </script>
+
+  <!-- Script de Transição de Página -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('nav a, .btn-entrar, .back-btn');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => window.location.href = this.href, 500);
+        });
+      });
+    });
+  </script>
+  
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+
+</body>
+</html>

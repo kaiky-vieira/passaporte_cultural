@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato - Passaporte Digital Cultural</title>
+  <link rel="stylesheet" href="contato.css">
+  <link rel="stylesheet" href="style.css"> <!-- estilo global -->
+</head>
+<body>
+
+  <!-- 🔹 Cabeçalho -->
+  <header>
+      <div class="logo">
+        <img src="imagens/logo.png" alt="Logo">
+        <div>
+            <h1>Passaporte Digital Cultural</h1>
+            <p>Mapa Cultural Digital • São Paulo</p>
+          </div>
+        </div>
+
+      <nav>
+      <ul>
+        <li><a href="index.html">Como funciona</a></li>
+        <li><a href="patrimonios.html">Patrimônios</a></li>
+        <li><a href="ranking.html">Ranking</a></li>
+        <li><a href="carimbos.html">Carimbos</a></li>
+        <li><a href="contato.html" class="ativo">Contato</a></li>
+      </ul>
+    </nav>
+
+      <a href="login.html" class="btn-entrar">Entrar</a>
+  </header>
+
+  <!-- 🔹 Conteúdo Principal -->
+  <main class="contato">
+    <div class="container-contato">
+      <!-- Informações de Contato -->
+      <div class="contato-info">
+        <h3>Informações de Contato</h3>
+        <ul>
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:contato@passaporteculturalsp.com.br">contato@passaporteculturalsp.com.br</a>
+          </li>
+          <li><strong>Telefone:</strong> (11) 3000-0000</li>
+          <li><strong>Endereço:</strong> São Paulo, SP - Brasil</li>
+          <li><strong>Horário:</strong> Segunda a Sexta, 9h às 19h</li>
+        </ul>
+      </div>
+
+      <!-- Missão -->
+      <div class="contato-missao">
+        <h3>Missão</h3>
+        <p>
+          Fortalecer o senso de pertencimento e respeito pela conservação da herança
+          cultural, promovendo educação, turismo e inclusão por meio de experiências
+          digitais significativas.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chatbot -->
+  <link rel="stylesheet" href="chatbot.css">
+  <div id="chat-container"></div>
+  <script>
+    fetch('chatbot.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('chat-container').innerHTML = html;
+        const script = document.createElement('script');
+        script.src = 'chatbot.js';
+        document.body.appendChild(script);
+      });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Passaporte Digital Cultural</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Adicione o CSS do carrossel -->
+  <link rel="stylesheet" href="carrossel.css">
+  <style>
+    body {
+      overflow-y: scroll; /* Força a exibição da barra de rolagem vertical */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="imagens/logo.png" alt="Logo">
+      <div>
+        <h1>Passaporte Digital Cultural</h1>
+        <p>Mapa Cultural Digital • São Paulo</p>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="ativo">Como funciona</a></li>
+        <li><a href="patrimonios.html">Patrimônios</a></li>
+        <li><a href="ranking.html">Ranking</a></li>
+        <li><a href="carimbos.html">Carimbos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="login.html" class="btn-entrar">Entrar</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h2>
+          Conecte-se com a <br>
+          história de forma <br>
+          <span class="highlight">interativa e gamificada.</span>
+        </h2>
+        <p>
+          <strong>O Passaporte Digital Cultural desperta o interesse e a valorização do patrimônio cultural. 
+          Explore locais históricos, colecione carimbos digitais e descubra a riqueza cultural ao seu redor.</strong>
+        </p>
+        <div class="buttons">
+          <a href="patrimonios.html" class="btn-principal">Explorar Patrimônios</a>
+          <span class="tag">Educação • Turismo • Pertencimento</span>
+        </div>
+        <div class="tags">
+          <span>Desafios entre amigos</span>
+          <span>Sistema de pontos</span>
+          <span>Acessível e inclusivo</span>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="imagens/logo.png" alt="Passaporte Digital Cultural">
+      </div>
+    </section>
+
+    <!-- ======= CARROSSEL (FORA DA HERO) ======= -->
+    <section class="carrossel-section">
+      <h2 class="carrossel-titulo">Destaques Culturais</h2>
+
+      <div class="carrossel-container">
+        <button class="carrossel-btn prev" aria-label="Anterior">❮</button>
+
+        <div class="carrossel">
+          <div class="slide">
+            <img src="imagens/museu ipi.jpeg" alt="Museu do Ipiranga">
+            <div class="legenda">
+              <h3>Museu do Ipiranga</h3>
+              <p>Símbolo da Independência do Brasil, com acervo histórico e arquitetura imponente.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img src="imagens/Teatro Municipal.jpg" alt="Teatro Municipal">
+            <div class="legenda">
+              <h3>Teatro Municipal</h3>
+              <p>Palco histórico de óperas, concertos e espetáculos desde 1911.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img src="imagens/image (7).png" alt="Catedral da Sé">
+            <div class="legenda">
+              <h3>Catedral da Sé</h3>
+              <p>Principal templo católico da cidade de São Paulo, desde 1913.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img src="imagens/carrossel pateo.jpg" alt="Pateo do Collegio">
+            <div class="legenda">
+              <h3>Pateo do Collegio</h3>
+              <p>Marco da fundação da cidade de São Paulo, datado de 1554.</p>
+            </div>
+          </div>
+          
+          <div class="slide">
+            <img src="imagens/Obelisco de Ibirapuera.jpg" alt="Obelisco de Ibirapuera">
+            <div class="legenda">
+              <h3>Obelisco de Ibirapuera</h3>
+              <p>É um monumento que homenageia os heróis da Revolução Constitucionalista de 1932.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="carrossel-btn next" aria-label="Próximo">❯</button>
+      </div>
+    </section>
+    <!-- ======= FIM DO CARROSSEL ======= -->
+
+  </main>
+
+  <!-- ======= SCRIPTS: carrossel (deve vir antes do chatbot fetch) ======= -->
+  <script>
+  (function(){
+    const carrossel = document.querySelector('.carrossel');
+    const slides = document.querySelectorAll('.slide');
+    const prev = document.querySelector('.carrossel-btn.prev');
+    const next = document.querySelector('.carrossel-btn.next');
+    let index = 0;
+    if(!carrossel || slides.length === 0) return;
+
+    function showSlide(i) {
+      if (i < 0) index = slides.length - 1;
+      else if (i >= slides.length) index = 0;
+      else index = i;
+      carrossel.style.transform = `translateX(${-index * 100}%)`;
+    }
+
+    prev.addEventListener('click', () => showSlide(index - 1));
+    next.addEventListener('click', () => showSlide(index + 1));
+
+    // Swipe support (touch)
+    let startX = 0;
+    carrossel.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+    carrossel.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) showSlide(index + 1);
+      else if (endX - startX > 50) showSlide(index - 1);
+    });
+
+    // autoplay
+    let autoplay = setInterval(() => showSlide(index + 1), 5000);
+
+    // pause on hover
+    const container = document.querySelector('.carrossel-container');
+    container.addEventListener('mouseenter', () => clearInterval(autoplay));
+    container.addEventListener('mouseleave', () => autoplay = setInterval(() => showSlide(index + 1), 5000));
+  })();
+  </script>
+
+  <!-- Chatbot (mantive seu fetch existente) -->
+  <link rel="stylesheet" href="chatbot.css">
+  <div id="chat-container"></div>
+  <script>
+    fetch('chatbot.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('chat-container').innerHTML = html;
+        const script = document.createElement('script');
+        script.src = 'chatbot.js';
+        document.body.appendChild(script);
+      });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+
+</body>
+</html>

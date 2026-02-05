@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Patrimônios Culturais</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Adiciona o CSS do Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+  <link rel="stylesheet" href="map-modal.css"> <!-- CSS para o modal do mapa -->
+  <style>
+    /* Efeito de hover para a galeria de patrimônios */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .patrimonio {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(247, 247, 247, 0.2);
+      cursor: pointer;
+    }
+
+    .patrimonio img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .patrimonio .info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(235, 232, 232, 0) 100%);
+      color: white;
+      padding: 1.5rem;
+      transform: translateY(calc(100% - 4.5rem)); /* Mostra apenas o título */
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .patrimonio .info h2 {
+      color: white;
+      margin: 0;
+      font-size: 1.5rem;
+      text-shadow: 0 1px 4px rgba(8, 8, 8, 0.6);
+    }
+
+    .patrimonio .info p,
+    .patrimonio .info .btn {
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out 0.2s; /* Delay para aparecer depois da expansão */
+      text-shadow: 0 1px 3px rgb(0, 0, 0);
+
+    }
+
+    .patrimonio:hover .info {
+      transform: translateY(0);
+    }
+
+    .patrimonio:hover .info p,
+    .patrimonio:hover .info .btn {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="imagens/logo.png" alt="Logo">
+      <div>
+        <h1>Passaporte Digital Cultural</h1>
+        <p>Mapa Cultural Digital • São Paulo</p>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Como funciona</a></li>
+        <li><a href="patrimonios.html" class="ativo">Patrimônios</a></li>
+        <li><a href="ranking.html">Ranking</a></li>
+        <li><a href="carimbos.html">Carimbos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="login.html" class="btn-entrar">Entrar</a>
+  </header>
+
+  <main class="galeria">
+    <div class="patrimonio" data-lat="-23.5514" data-lng="-46.6342" data-name="Catedral da Sé">
+      <img src="imagens/Catedral-da-Sé.jpg" alt="Catedral da Sé">
+      <div class="info">
+        <h2>Catedral da Sé</h2>
+        <p>Ícone neogótico no coração de São Paulo, a catedral é o marco zero da cidade e um refúgio de paz e arte.</p>
+       <div class="btn-group">
+         <button class="checkin-btn">Fazer check-in</button>
+         <button class="map-btn">Ver no Mapa</button>
+       </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5852" data-lng="-46.6103" data-name="Museu do Ipiranga">
+      <img src="imagens/Museu do Ipiranga.jpg" alt="Museu do Ipiranga">
+      <div class="info">
+        <h2>Museu do Ipiranga</h2>
+        <p>Após uma grande reforma, o museu celebra a história do Brasil às margens do riacho Ipiranga.</p>
+         <div class="btn-group">
+          <button class="checkin-btn">Fazer check-in</button>
+          <button class="map-btn">Ver no Mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5452" data-lng="-46.6382" data-name="Teatro Municipal">
+      <img src="imagens/Teatro Municipal.jpg" alt="Teatro Municipal">
+      <div class="info">
+        <h2>Teatro Municipal</h2>
+        <p>Inspirado na Ópera de Paris, é um dos mais importantes palcos da América do Sul e um tesouro arquitetônico.</p>
+         <div class="btn-group">
+          <button class="checkin-btn">Fazer check-in</button>
+          <button class="map-btn">Ver no Mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5473" data-lng="-46.6335" data-name="Pateo do Collegio">
+      <img src="imagens/Pateo do Collegio.jpg" alt="Pateo do Collegio">
+      <div class="info">
+        <h2>Pateo do Collegio</h2>
+        <p>Viaje no tempo até o local exato da fundação de São Paulo, com um museu que conta o início da metrópole.</p>
+         <div class="btn-group">
+          <button class="checkin-btn">Fazer check-in</button>
+          <button class="map-btn">Ver no Mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5873" data-lng="-46.6601" data-name="Obelisco Ibirapuera">
+      <img src="imagens/Obelisco de Ibirapuera.jpg" alt="Obelisco Ibirapuera">
+      <div class="info">
+        <h2>Obelisco Ibirapuera</h2>
+        <p>Imponente monumento no Parque Ibirapuera que homenageia os heróis da Revolução Constitucionalista de 1932.</p>
+         <div class="btn-group">
+          <button class="checkin-btn">Fazer check-in</button>
+          <button class="map-btn">Ver no Mapa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5358" data-lng="-46.6322" data-name="Estação da Luz">
+      <img src="imagens/Estação da Luz.jpg" alt="Estação da Luz">
+      <div class="info">
+        <h2>Estação da Luz</h2>
+        <p>Marco da arquitetura vitoriana, a estação abriga o Museu da Língua Portuguesa e é um portal para a história de SP.</p>
+       <div class="btn-group">
+        <button class="checkin-btn">Fazer check-in</button>
+        <button class="map-btn">Ver no Mapa</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5614" data-lng="-46.6563" data-name="MASP">
+      <img src="imagens/patrimonio masp.jpg" alt="MASP">
+      <div class="info">
+        <h2>MASP</h2>
+        <p>Famoso por sua arquitetura suspensa na Av. Paulista, abriga uma das mais importantes coleções de arte da América Latina.</p>
+       <div class="btn-group">
+        <button class="checkin-btn">Fazer check-in</button>
+        <button class="map-btn">Ver no Mapa</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="patrimonio" data-lat="-23.5415" data-lng="-46.6302" data-name="Mercado Municipal">
+      <img src="imagens/image (6).png" alt="Mercado Municipal">
+      <div class="info">
+        <h2>Mercado Municipal</h2>
+        <p>Uma explosão de cores, aromas e sabores, famoso por seus vitrais e pela culinária vibrante de São Paulo.</p>
+       <div class="btn-group">
+        <button class="checkin-btn">Fazer check-in</button>
+        <button class="map-btn">Ver no Mapa</button>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <link rel="stylesheet" href="chatbot.css">
+  <div id="chat-container"></div>
+  <script>
+    fetch('chatbot.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('chat-container').innerHTML = html;
+        const script = document.createElement('script');
+        script.src = 'chatbot.js';
+        document.body.appendChild(script);
+      });
+  </script>
+
+  <footer>
+    <p>© 2025 Passaporte Digital Cultural - Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Modal do Mapa -->
+  <div id="map-modal" class="map-modal-overlay">
+    <div class="map-modal-content">
+      <button id="map-modal-close" class="map-modal-close">&times;</button>
+      <h3 id="map-title"></h3>
+      <div id="map-canvas"></div>
+    </div>
+  </div>
+
+  <!-- Script de Transição de Página -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('nav a, .btn-entrar, .back-btn');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => window.location.href = this.href, 500);
+        });
+      });
+    });
+  </script>
+
+  <!-- Scripts do Mapa -->
+  <!-- Adiciona o JavaScript do Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+  <script src="map-loader.js"></script>
+</body>
+</html>
